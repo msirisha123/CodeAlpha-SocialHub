@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Sign up · SocialHub{% endblock %}
+{% block content %}
+<div class="auth-wrap"><form class="card auth-card" method="post">{% csrf_token %}<p class="eyebrow">GET STARTED</p><h1>Create your account</h1><p class="muted">A little space to share what matters.</p>
+{% for field in form %}<label>{{ field.label }}</label>{{ field }}{% if field.help_text %}<small class="help">{{ field.help_text|safe }}</small>{% endif %}{% for error in field.errors %}<small class="error">{{ error }}</small>{% endfor %}{% endfor %}
+<button class="button full" type="submit">Create account</button><p class="auth-switch">Already have an account? <a href="{% url 'login' %}">Log in</a></p></form></div>
+{% endblock %}

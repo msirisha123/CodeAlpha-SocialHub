@@ -1,0 +1,22 @@
+<article class="card post-card">
+  <div class="post-head">
+    <a class="avatar" href="{% url 'profile' post.author.username %}">{{ post.author.username|first|upper }}</a>
+    <div class="post-author"><a href="{% url 'profile' post.author.username %}"><strong>{{ post.author.username }}</strong></a><small>{{ post.created_at|date:"M j, Y · g:i A" }}</small></div>
+    {% if user == post.author %}<form method="post" action="{% url 'delete_post' post.id %}">{% csrf_token %}<button class="icon-button" title="Delete post" aria-label="Delete post">···</button></form>{% endif %}
+  </div>
+  <p class="post-content">{{ post.content|linebreaksbr }}</p>
+  <div class="post-actions">
+    {% if user.is_authenticated %}
+    <form method="post" action="{% url 'toggle_like' post.id %}">{% csrf_token %}<button class="action-button {% if post.likes.all %}{% for like in post.likes.all %}{% if like.user_id == user.id %}liked{% endif %}{% endfor %}{% endif %}" type="submit">♡ <span>{{ post.likes.count }}</span> likes</button></form>
+    {% else %}<span class="action-button">♡ {{ post.likes.count }} likes</span>{% endif %}
+    <span class="action-button">▤ {{ post.comments.count }} comments</span>
+  </div>
+  <div class="comments">
+    {% for comment in post.comments.all %}
+      <div class="comment"><span class="mini-avatar">{{ comment.author.username|first|upper }}</span><p><a href="{% url 'profile' comment.author.username %}"><strong>{{ comment.author.username }}</strong></a> {{ comment.content }}<small>{{ comment.created_at|timesince }} ago</small></p></div>
+    {% endfor %}
+    {% if user.is_authenticated %}
+    <form class="comment-form" method="post" action="{% url 'add_comment' post.id %}">{% csrf_token %}<input name="content" maxlength="500" placeholder="Write a comment..." required><button type="submit" aria-label="Send comment">➜</button></form>
+    {% endif %}
+  </div>
+</article>

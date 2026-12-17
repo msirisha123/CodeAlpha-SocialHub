@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}{{ person.username }} · SocialHub{% endblock %}
+{% block content %}
+<section class="profile-wrap">
+  <div class="card profile-hero">
+    <div class="profile-avatar">{{ person.username|first|upper }}</div>
+    <div class="profile-info"><p class="eyebrow">MEMBER PROFILE</p><h1>{{ person.username }}</h1><p class="bio">{{ profile_obj.bio|default:"This member hasn't added a bio yet." }}</p>
+      <div class="stats"><span><strong>{{ person.posts.count }}</strong> posts</span><span><strong>{{ followers_count }}</strong> followers</span><span><strong>{{ following_count }}</strong> following</span></div>
+    </div>
+    {% if user.is_authenticated and user != person %}
+    <form method="post" action="{% url 'toggle_follow' person.username %}">{% csrf_token %}<button class="button {% if is_following %}secondary{% endif %}">{% if is_following %}Following · Unfollow{% else %}+ Follow{% endif %}</button></form>
+    {% endif %}
+  </div>
+  {% if user == person %}
+  <form class="card edit-profile" method="post" action="{% url 'edit_profile' %}">{% csrf_token %}<h3>Edit your bio</h3>{{ profile_form.bio }}<button class="button" type="submit">Save profile</button></form>
+  {% endif %}
+  <div class="section-heading"><div><p class="eyebrow">SHARED BY {{ person.username|upper }}</p><h2>Posts</h2></div></div>
+  {% for post in posts %}{% include "network/post_card.html" with post=post %}{% empty %}<div class="card empty"><h3>No posts yet</h3><p>Posts from this profile will appear here.</p></div>{% endfor %}
+</section>
+{% endblock %}

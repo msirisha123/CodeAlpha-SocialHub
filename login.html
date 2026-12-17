@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Log in · SocialHub{% endblock %}
+{% block content %}
+<div class="auth-wrap"><form class="card auth-card" method="post">{% csrf_token %}<p class="eyebrow">WELCOME BACK</p><h1>Log in</h1><p class="muted">Good to see you again.</p>
+{% if form.errors %}<p class="error">Your username or password was not correct. Please try again.</p>{% endif %}
+{% for field in form %}<label>{{ field.label }}</label>{{ field }}{% endfor %}
+<button class="button full" type="submit">Log in</button><p class="auth-switch">New to SocialHub? <a href="{% url 'signup' %}">Create an account</a></p></form></div>
+{% endblock %}
